@@ -19,6 +19,7 @@ import { NAV } from "../components/Sidebar";
 import { STYLES, useStyle } from "../components/AstryxLook";
 import { APPROVAL_TIMEOUTS, DEFAULT_PREFS, SCROLLBACK, TERM_FONT_SIZES, formatDateTime, formatTime, fromDb, timeZones, type Prefs } from "../prefs";
 import { ColorPicker } from "../components/ColorPicker";
+import { chime, setSoundsEnabled } from "../sound";
 import { BrandIcon, providerIcon, providerLabel } from "./Auth";
 import type { Appearance, AuthProvider } from "../types";
 
@@ -138,7 +139,7 @@ function Preferences() {
         <Setting title="Voice welcome" desc="A 36-second spoken tour of where things are. It plays once on first start.">
           <button className="btn sm" onClick={replayWelcome}>Play again</button>
         </Setting>
-        <Setting title="Greeting on start" desc="“Welcome back, honey”, once, each time KALYPSO opens.">
+        <Setting title="Greeting on start" desc="“Welcome back”, once, each time KALYPSO opens.">
           <GreetingToggle />
         </Setting>
         <Setting title="Reduce motion" desc="Turns off animations and transitions. Also follows your system setting.">
@@ -152,6 +153,9 @@ function Preferences() {
         </Setting>
         <Setting title="Approval requests" desc="A desktop notification when an agent's call waits for your approval.">
           <Toggle on={p.notifyApprovals} onChange={(v) => set({ notifyApprovals: v })} label="Approval notifications" />
+        </Setting>
+        <Setting title="Sounds" desc="A soft chime when something new reaches the Inbox, and a lower one when something fails.">
+          <Toggle on={p.sounds} onChange={(v) => { set({ sounds: v }); setSoundsEnabled(v); if (v) chime("notify"); }} label="Sounds" />
         </Setting>
       </Group>
 
@@ -266,7 +270,7 @@ function AppearanceSection() {
             </button>
           ))}
         </div>
-        <span className="faint small">The Astryx styles keep light or dark from your theme below. Gothic is always dark.</span>
+        <span className="faint small">Styles other than KALYPSO keep light or dark from your theme below. Gothic is always dark.</span>
       </div>
 
       <div className="field">
